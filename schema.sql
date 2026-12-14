@@ -1,0 +1,5 @@
+CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), order_date TEXT NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL);
+CREATE TABLE events(event_id INTEGER PRIMARY KEY, business_id TEXT NOT NULL, event_ts TEXT NOT NULL, ingest_ts TEXT NOT NULL);
+CREATE TABLE source_batches(batch TEXT PRIMARY KEY, row_count INTEGER NOT NULL, total INTEGER NOT NULL);
+CREATE TABLE target_batches(batch TEXT PRIMARY KEY, row_count INTEGER NOT NULL, total INTEGER NOT NULL);

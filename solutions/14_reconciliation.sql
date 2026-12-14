@@ -1,0 +1,2 @@
+-- Reconcile both sides including missing and unexpected batches.
+WITH keys AS (SELECT batch FROM source_batches UNION SELECT batch FROM target_batches) SELECT k.batch,CASE WHEN s.batch IS NULL THEN 'UNEXPECTED_TARGET' WHEN t.batch IS NULL THEN 'MISSING_TARGET' WHEN s.row_count<>t.row_count OR s.total<>t.total THEN 'MISMATCH' ELSE 'MATCH' END FROM keys k LEFT JOIN source_batches s ON s.batch=k.batch LEFT JOIN target_batches t ON t.batch=k.batch ORDER BY k.batch;
